@@ -1,6 +1,8 @@
 /* Resume site styles — HW6, HW7, HW8 */
 /* HW7: Include borders and padding in element widths. */
 * { box-sizing: border-box; }
+/* CIT 384 Project 4: Prevent images from overflowing their containers. */
+img { max-width: 100%; height: auto; }
 
 /* HW8: Smooth scrolling for the navigation anchor links. */
 html { scroll-behavior: smooth; }
@@ -15,15 +17,17 @@ body {
 }
 
 h1, h2, h3 { font-family: Arial, sans-serif; }
-h1 { font-size: 38px; }
+h1 { font-size: clamp(26px, 4vw, 38px); }
 h2 { font-size: 28px; margin-top: 0; }
 h3 { font-size: 21px; color: #5a3c65; }
 
 /* HW7: Center all major resume sections with consistent padding. */
 .wrap {
-  max-width: 1000px;
-  margin: auto;
-  padding: 55px 35px;
+  /* CIT 384 Project 4: Fluid wrapper, capped at 960px. */
+  width: 90%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 55px) 0;
 }
 
 /* HW8: Sticky navigation menu; links are not an HTML list. */
@@ -57,7 +61,7 @@ header { background: #e9e0ee; }
 .intro {
   display: grid;
   grid-template-columns: 28% 1fr;
-  gap: 35px;
+  gap: clamp(12px, 3vw, 35px);
   align-items: center;
 }
 
@@ -71,7 +75,7 @@ header { background: #e9e0ee; }
   border-radius: 50%;
 }
 header h1, header h2 { margin: 0; }
-header h2 { color: #6f4b7b; font-size: 22px; }
+header h2 { color: #6f4b7b; font-size: clamp(18px, 2.6vw, 22px); }
 
 /* HW6: Work Experience background. */
 .experience { background: #f3edf6; }
@@ -80,7 +84,7 @@ header h2 { color: #6f4b7b; font-size: 22px; }
 .job {
   display: grid;
   grid-template-columns: 30% 1fr;
-  gap: 25px;
+  gap: clamp(12px, 2.5vw, 25px);
   margin-bottom: 35px;
 }
 .job:last-child { margin-bottom: 0; }
@@ -125,10 +129,8 @@ footer { background: #dccfe5; text-align: center; }
 
 /* HW7: Stack columns on phones. HW8: Keep navigation usable. */
 @media (max-width: 650px) {
-  .wrap { padding: 35px 22px; }
   .intro, .job { grid-template-columns: 1fr; }
-  .portrait { width: 190px; margin: auto; }
-  h1 { font-size: 30px; }
+  .portrait { width: clamp(130px, 42vw, 190px); margin: auto; }
   nav { gap: 2px; padding: 7px; }
   nav a { font-size: 13px; padding: 6px; }
   section, header, footer { scroll-margin-top: 140px; }
