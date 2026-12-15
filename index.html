@@ -48,6 +48,13 @@
 
   <!-- HW6 STEP 1: Main content includes work experience and education. -->
   <main>
+    <!-- CIT 384 Project 4, Step 1B: Load JSON asynchronously. -->
+    <section aria-label="Resume data" style="background: #f7f4f8;">
+      <div class="wrap" style="padding-top: 20px; padding-bottom: 20px;">
+        <button id="load-data" type="button" style="background: #38243f; color: white; border: 0; border-radius: 5px; padding: 10px 18px; font: inherit; cursor: pointer;">Load data</button>
+        <p id="data-output" role="status" aria-live="polite"></p>
+      </div>
+    </section>
     <!-- HW8 STEP 3: Work section uses a bottom-anchored image with a transparent RGBA gradient. -->
     <!-- The image is assigned with CSS rather than an <img> element. -->
     <section class="experience" id="experience">
@@ -173,5 +180,6 @@
       <p>Copyright 2026 by Benjamin Maldonado</p>
     </div>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>
